@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tavan Masası taşındı</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1b2335;color:#eef2fa;font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+.box{max-width:460px;padding:28px;border:1px solid #34415f;border-radius:14px;background:#222b3f;text-align:center}
+a{color:#6cb6ff}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1 style="font-size:19px;margin:0 0 8px">📈 Tavan Masası yeni adresinde</h1>
+  <p id="msg">Yönlendiriliyorsunuz…</p>
+  <p><a id="go" href="https://tavan-masasi.bozkurtlarnobette.workers.dev/">Yeni adrese git</a></p>
+</div>
+<script>
+/* Eski adres (GitHub Pages) -> yeni web uygulamasi. Bu tarayicida saklanan Islem Gunlugu ve ayarlar
+   adresin # kismiyla tasinir; # kismi hicbir sunucuya gonderilmez. Yeni uygulama okuyup adresten siler. */
+(function () {
+  var target = "https://tavan-masasi.bozkurtlarnobette.workers.dev/";
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var p = {}, j = get("tavan-v2-j"), bps = get("tavan-v2-bps"), kasa = get("tavan-v2-kasa"), thm = get("tavan-v2-thm");
+  try { if (j) p.j = JSON.parse(j); } catch (e) {}
+  try { if (bps) p.bps = JSON.parse(bps); } catch (e) {}
+  try { if (kasa) p.kasa = JSON.parse(kasa); } catch (e) {}
+  if (thm) p.thm = thm;
+  var url = target;
+  if (p.j && p.j.length || p.bps || p.kasa || p.thm) {
+    var bytes = new TextEncoder().encode(JSON.stringify(p)), bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    url = target + "#import=" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    document.getElementById("msg").textContent = "İşlem günlüğün yeni adrese taşınıyor…";
+  }
+  document.getElementById("go").href = url;
+  setTimeout(function () { location.replace(url); }, 1200);
+})();
+</script>
+</body>
+</html>
